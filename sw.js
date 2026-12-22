@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miros-shell-v15';
+const CACHE_NAME = 'miros-shell-v16';
 const CORE_FILES = ['./', './index.html', './setup.html', './home.html', './style.css', './app.js', './manifest.json', './help.html'];
 
 self.addEventListener('install', event => {
@@ -10,6 +10,8 @@ self.addEventListener('install', event => {
     // User-supplied wallpaper assets are optional at install time.
     cache.add('./wallpaper.png').catch(() => {});
     cache.add('./wallpaper2.png').catch(() => {});
+    cache.add('./lwallpaper.png').catch(() => {});
+    cache.add('./lwallpaper2.png').catch(() => {});
     await self.skipWaiting();
   })());
 });
