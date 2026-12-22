@@ -1,21 +1,21 @@
-# MirOS PC 2.4.0 — LockScreen Evolution
+# MirOS PC 2.4.1 — Visual Experience Update
 
-MirOS is a browser-based desktop workspace built with vanilla HTML, CSS and JavaScript. Version 2.4.0 focuses on a redesigned startup and sign-in experience, local profile pictures, custom keyboard shortcuts, animated notifications, a light-first interface and a clearly labelled phone preview.
+MirOS is a browser-based desktop workspace built with vanilla HTML, CSS and JavaScript. Version 2.4.1 focuses on a 30-second dark startup sequence, a clearer Light/Dark theme system, a preview-first wallpaper selector, rounded animated notifications and consistent interface motion.
 
-## 2.4.0 highlights
+## 2.4.1 highlights
 
-- Light theme is the default; Dark and Auto remain available.
-- Animated startup screen with a shorter, non-blocking boot sequence.
-- Interface-wide motion and configurable animation speed, with reduced-motion support.
-- Redesigned lock and sign-in experience.
-- Simulated fingerprint animation only: no biometric hardware, WebAuthn, PIN, password or pattern.
-- Custom local profile pictures, resized before saving in this browser.
-- Local-only profiles and local backup/import; no Google account or Google Drive authentication/synchronization.
-- Keyboard shortcut settings with built-in shortcuts and user-defined combinations.
-- Notification Center cards, animated banners, dismissal and history.
-- Phone-sized screens show a dismissible “Phone Preview” label explaining that MirOS Mobile will launch soon.
-- Responsive phone layout and an optional touch-following virtual cursor.
-- Existing MirOS applications, desktop, taskbar, virtual desktops, file manager, settings, local storage and offline shell are retained.
+- Light is the default desktop theme; Dark is fully supported with dedicated surface, text, form and placeholder contrast.
+- The boot screen always uses a dark appearance, independent of the selected desktop theme.
+- Startup lasts 30 seconds. The startup sequence remains visible even if desktop interface animations are disabled.
+- Light theme wallpaper choices use `lwallpaper.png` and `lwallpaper2.png`; Dark theme choices use `wallpaper.png` and `wallpaper2.png`. Theme changes remember separate wallpaper selections.
+- The repository currently does not contain the two Light wallpaper image files. MirOS references those exact filenames and displays a built-in Light fallback until the image assets are added.
+- Wallpaper Studio now provides a large desktop preview, theme-specific galleries, staged selection, and explicit Apply/Cancel actions. Choosing a tile does not immediately change the desktop.
+- Custom image and URL wallpapers can be previewed before applying.
+- Notifications use rounded rectangular cards with smooth entrance, dismissal and exit animations.
+- Interface motion covers windows, panels, menus, controls, desktop shortcuts, wallpaper previews, notifications and lock-screen transitions.
+- Reduced-motion and animation accessibility preferences remain respected by the desktop interface.
+- The redesigned two-stage lock screen remains available with **Win + L**. Its fingerprint control is a simulated visual unlock only, not real biometric authentication; no PIN fallback is included.
+- Local custom profile pictures, keyboard shortcuts, phone preview, existing apps, desktop, taskbar, virtual desktops, file manager, settings, local storage and offline shell are retained.
 
 ## Keyboard shortcuts
 
@@ -23,13 +23,13 @@ Built-in combinations include Win+E (File Manager), Win+D (Show desktop), Win+L 
 
 Users can add and remove custom combinations in Settings → Keyboard Shortcuts. Windows and browser-reserved key combinations may take priority and may not be delivered to a web app.
 
+## Wallpaper behavior
+
+Wallpaper selection is staged in Wallpaper Studio. Select a tile or preview a custom image, then choose **Apply wallpaper** to save it. **Cancel** discards the pending selection. Light and Dark themes keep separate wallpaper choices. Add the two Light wallpaper image files to the repository using the exact filenames above to use them instead of the built-in fallback.
+
 ## Fingerprint interaction
 
 The fingerprint graphic is a simulated visual unlock gesture only. Pressing it plays an animation and opens the local MirOS browser session. It is not biometric authentication and does not verify identity or protect Windows itself. No PIN fallback is included.
-
-## Phone preview
-
-On phone-sized screens, MirOS PC shows a “Phone Preview” label and the message “MirOS Mobile will launch soon.” This is a responsive preview of MirOS PC, not the separate MirOS Mobile product. The optional virtual cursor follows touch input as a visual pointer; normal touch interaction remains available.
 
 ## Privacy and storage
 
@@ -41,4 +41,4 @@ MirOS runs inside a browser and does not replace Windows, control hardware setti
 
 ## Offline behavior
 
-The service worker caches the MirOS shell. Local app functionality may continue offline; external websites and live online services still require internet. Offline support depends on each app and what has been cached.
+The service worker caches the MirOS shell and attempts to cache the optional wallpaper assets. Local app functionality may continue offline; external websites and live online services still require internet. Offline support depends on each app and what has been cached.
