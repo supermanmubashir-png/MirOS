@@ -1,8 +1,19 @@
-# MirOS PC 2.4.1 — Visual Experience Update
+# MirOS PC 2.4.2 — Complete Experience Redesign
 
-MirOS is a browser-based desktop workspace built with vanilla HTML, CSS and JavaScript. Version 2.4.1 focuses on a 30-second dark startup sequence, a clearer Light/Dark theme system, a preview-first wallpaper selector, rounded animated notifications and consistent interface motion.
+MirOS is a browser-based desktop workspace built with vanilla HTML, CSS and JavaScript. Version 2.4.2 delivers a redesigned lock screen, visual wallpaper previews, consistent Light/Dark themes, system-wide motion, compact notification banners and a rebuilt Quick Access control center.
 
-## 2.4.1 highlights
+## 2.4.2 highlights
+
+- The lock screen now has a new editorial clock layout, dynamic greeting, wallpaper treatment, and a separate glass sign-in composition. Fingerprint remains a simulated visual unlock only.
+- Wallpaper Studio retains its desktop preview mockup, staged selection and Apply/Cancel flow so the desktop can be previewed before applying.
+- Light and Dark theme surfaces, controls, panels and text use theme variables for improved contrast.
+- Quick Access is rebuilt as a responsive control center with internet status, six working MirOS preference toggles, display-brightness preview and MirOS sound-volume controls.
+- Notification banners are compact rounded rectangles positioned above the Quick Access/taskbar area, with title, optional detail, dismiss control and smooth entrance/exit motion.
+- Notification Center remains a separate history panel with clear-all support.
+- Interface motion respects the system animation and reduced-motion preferences.
+- The 30-second dark startup sequence remains in place.
+
+## 2.4.2 retained features
 
 - Light is the default desktop theme; Dark is fully supported with dedicated surface, text, form and placeholder contrast.
 - The boot screen always uses a dark appearance, independent of the selected desktop theme.
