@@ -540,6 +540,7 @@ function bindDesktop(){
   showContext(e.clientX,e.clientY,[['Create app shortcut',()=>createDesktopShortcut()],['Sort by name',()=>sortDesktop('name')],['Sort by type',()=>sortDesktop('type')],['Sort by category',()=>sortDesktop('category')],['Auto arrange icons',()=>{state.settings.autoArrange=true;sortDesktop('name');persistSettings();}],['Personalize',()=>openApp('settings','personalization')],['Refresh desktop',()=>{renderDesktop();toast('Desktop refreshed.');}],['New note',()=>openApp('notes')],['Open File Manager',()=>openApp('file-manager')],['Lock MirOS',()=>showLockScreen()]]);
  });
  document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented)return;
   if(state.activeWebApp&&e.key==='Escape'){e.preventDefault();exitWebApp();return;}
   if(state.locked){if(state.lockStage==='clock'&&!['Shift','Control','Alt','Meta'].includes(e.key)){e.preventDefault();showSignInScreen();}return;}
   if(state.settings.keyboardSound&&!e.repeat&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))playUISound('keyboard');
@@ -672,7 +673,7 @@ function unlockLockScreen(){
 function showLockScreen(){if(state.locked)return;state.locked=true;closePanels();updateLockScreen();setLockStage('clock');const screen=$('#lockScreen');if(screen){screen.hidden=false;screen.setAttribute('aria-hidden','false');$('#lockClockStage')?.focus();}}
 function configureSignInMethod(){
  const root=$('#modalRoot');if(!root)return;
- root.innerHTML=`<div class="modal-backdrop"><div class="modal-card lock-settings-modal"><h3>Fingerprint animation</h3><p class="muted small">Simulated visual unlock only. MirOS never scans a real fingerprint, invokes biometric APIs or asks for a PIN, password or pattern.</p><div class="fingerprint-config-preview"><span>◎</span><div><strong>Animated fingerprint unlock</strong><small>Tap the fingerprint symbol on the sign-in screen to play the unlock animation.</small></div></div><div class="modal-actions"><button class="os-btn" id="lockSetupCancel">Close</button><button class="os-btn primary" id="lockSetupSave">Use fingerprint animation</button></div></div></div>`;
+ root.innerHTML=`<div class="modal-backdrop"><div class="modal-card lock-settings-modal"><h3>Fingerprint animation</h3><p class="muted small">Simulated visual unlock only. MirOS never scans a real fingerprint, invokes biometric APIs or asks for a PIN, password or pattern.</p><div class="fingerprint-config-preview"><span>◎</span><div><strong>Animated fingerprint unlock</strong><small>The fingerprint symbol plays the unlock animation.</small></div></div><div class="modal-actions"><button class="os-btn" id="lockSetupCancel">Close</button><button class="os-btn primary" id="lockSetupSave">Use fingerprint animation</button></div></div></div>`;
  $('#lockSetupCancel').onclick=()=>root.innerHTML='';
  $('#lockSetupSave').onclick=()=>{state.lockAuth={method:'fingerprint'};localStorage.setItem(LOCK_CONFIG_KEY,JSON.stringify(state.lockAuth));root.innerHTML='';if(state.locked)setLockStage('clock');toast('Fingerprint animation unlock enabled.');};
 }
