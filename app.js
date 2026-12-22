@@ -14,6 +14,7 @@ const localStorage=safeStorage('localStorage');
 const sessionStorage=safeStorage('sessionStorage');
 const STORE_KEY = 'miros.settings.v1';
 let wallpaperTimer=null;
+let appliedThemeMode=null;
 const PROFILE_KEY = 'miros.profile.v1';
 const SETUP_KEY = 'miros.setup.complete';
 const APP_STATE_KEY = 'miros.apps.v1';
@@ -29,7 +30,7 @@ const WALLPAPER_PRESETS = [
  ['Aurora','🌌'],['Midnight','🌙'],['Ocean','🌊'],['Sunset','🌅'],['Forest','🌲'],
  ['Sakura','🌸'],['Glacier','🧊'],['Nebula','🪐'],['Desert','🏜️'],['Emerald','💚'],['Cosmos','✨'],['Plain','◼️']
 ];
-const WALLPAPER_ASSETS = {'wallpaper.png':'wallpaper.png','wallpaper2.png':'wallpaper2.png'};
+const WALLPAPER_ASSETS = {'wallpaper.png':'wallpaper.png','wallpaper2.png':'wallpaper2.png','lwallpaper.png':'lwallpaper.png','lwallpaper2.png':'lwallpaper2.png'};
 const WALLPAPER_BACKGROUNDS = {
  Aurora:'radial-gradient(ellipse at 18% 18%,#a28cf0 0,transparent 34%),radial-gradient(ellipse at 78% 30%,#45d4c0 0,transparent 34%),radial-gradient(ellipse at 72% 90%,#266a9b 0,transparent 42%),linear-gradient(135deg,#10162d,#172c43 58%,#101a2c)',
  Midnight:'radial-gradient(ellipse at 52% 95%,#4c397f 0,transparent 42%),radial-gradient(ellipse at 10% 10%,#233b66 0,transparent 34%),linear-gradient(145deg,#070b18,#15172e 62%,#090e1c)',
@@ -42,13 +43,14 @@ const WALLPAPER_BACKGROUNDS = {
  Desert:'radial-gradient(ellipse at 75% 10%,#ffe4a1 0,transparent 27%),radial-gradient(ellipse at 20% 80%,#d17b58 0,transparent 38%),linear-gradient(140deg,#45304a,#a45e57 56%,#44324a)',
  Emerald:'radial-gradient(ellipse at 22% 20%,#9ee5b5 0,transparent 30%),radial-gradient(ellipse at 86% 80%,#26a88c 0,transparent 42%),linear-gradient(140deg,#092e35,#14544d 58%,#102b3d)',
  Cosmos:'radial-gradient(circle at 18% 25%,#a4b6ff 0 1px,transparent 2px),radial-gradient(circle at 78% 35%,#f7c9ff 0 1px,transparent 2px),radial-gradient(ellipse at 55% 55%,#7351a8 0,transparent 42%),linear-gradient(145deg,#080d20,#1a2044 56%,#090e1e)',
- Plain:'linear-gradient(135deg,#28354c,#151c2c 58%,#111522)'
+ Plain:'linear-gradient(135deg,#28354c,#151c2c 58%,#111522)',
+ Light:'radial-gradient(ellipse at 18% 18%,#ffffff 0,transparent 34%),radial-gradient(ellipse at 82% 76%,#cbd8f3 0,transparent 42%),linear-gradient(140deg,#f5f7ff,#dfe7f7 58%,#cbd6ec)'
 };
 function setWallpaperElement(element,value,custom=''){
  if(!element)return;
  element.style.backgroundColor='#10131d';
  if(custom){element.style.backgroundImage=`url(\"${String(custom).replace(/\"/g,'%22')}\")`;element.style.backgroundSize='cover';element.style.backgroundPosition='center';element.style.backgroundRepeat='no-repeat';return;}
- if(WALLPAPER_ASSETS[value]){element.style.backgroundImage=`url(\"${WALLPAPER_ASSETS[value]}\")`;element.style.backgroundSize='cover';element.style.backgroundPosition='center';element.style.backgroundRepeat='no-repeat';return;}
+ if(WALLPAPER_ASSETS[value]){const asset=WALLPAPER_ASSETS[value];element.style.backgroundImage=`url(\"${asset}\")`;element.style.backgroundSize='cover';element.style.backgroundPosition='center';element.style.backgroundRepeat='no-repeat';const probe=new Image();probe.onerror=()=>{if(element.style.backgroundImage.includes(asset)){element.style.backgroundImage='';element.style.background=WALLPAPER_BACKGROUNDS[value]||(value.startsWith('lwallpaper')?WALLPAPER_BACKGROUNDS.Light:WALLPAPER_BACKGROUNDS.Aurora);}};probe.src=asset;return;}
  element.style.backgroundImage='';element.style.background=WALLPAPER_BACKGROUNDS[value]||WALLPAPER_BACKGROUNDS.Aurora;
 }
 const PREINSTALLED = new Set(['settings','mirstore','file-manager','notes','tasks','calendar','calculator','clock','browser','mircode-studio','photo-gallery','music-player','video-player','weather','pomodoro','habit-tracker','whiteboard','device-info','wallpaper-studio']);
@@ -225,6 +227,7 @@ const loadLocal=()=>{try{
  state.settings={...DEFAULT_SETTINGS,...settings};
  if(localStorage.getItem('miros.theme.light-default.v240')!=='yes'){state.settings.theme='Light';localStorage.setItem('miros.theme.light-default.v240','yes');}
  if(localStorage.getItem('miros.wallpaper.assets.migration.v1')!=='yes'){if(!settings.wallpaper||settings.wallpaper==='Aurora')state.settings.wallpaper='wallpaper.png';localStorage.setItem('miros.wallpaper.assets.migration.v1','yes');}
+ if(localStorage.getItem('miros.wallpaper.light-default.v241')!=='yes'){if((settings.theme||'Light')==='Light'&&(!settings.wallpaper||settings.wallpaper==='wallpaper.png'||settings.wallpaper==='Aurora'))state.settings.wallpaper='lwallpaper.png';localStorage.setItem('miros.wallpaper.light-default.v241','yes');}
  if(localStorage.getItem('miros.sound.migration.v1')!=='yes'){state.settings.uiSounds=true;if(state.settings.soundTheme==='Soft')state.settings.soundTheme='MirOS';localStorage.setItem('miros.sound.migration.v1','yes');}
  if(localStorage.getItem('miros.security.lockscreen.migration.v2')!=='yes'){state.settings.lockEnabled=true;localStorage.setItem('miros.security.lockscreen.migration.v2','yes');}
  state.profile={...state.profile,...JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')};
@@ -255,7 +258,7 @@ const onlineAllowed=()=>navigator.onLine&&state.settings.onlineApps!==false&&!st
 const saveAppData=async(id,value)=>{state.appData[id]=value;await DB.put('appData',id,value);};
 const loadAllData=async()=>{loadLocal();const files=await DB.all('files');state.files=files.map(x=>x.value);const appRows=await DB.all('appData');appRows.forEach(x=>state.appData[x.id]=x.value);delete state.appData['ai-workspace'];await DB.del('appData','ai-workspace');const notify=await DB.get('kv','notifications');state.notifications=notify||[];const clip=await DB.get('kv','clipboard');state.clipboard=clip||[];const wallData=await DB.get('kv','wallpaperData');try{state.customWallpaperData=wallData||localStorage.getItem('miros.wallpaper.data')||'';}catch(e){state.customWallpaperData=wallData||'';}};
 const addNotification=(title,message='')=>{if(!state.settings.notificationsEnabled)return;if(state.settings.notificationHistory!==false){state.notifications.unshift({id:uid(),title,message,time:nowISO()});state.notifications=state.notifications.slice(0,50);DB.put('kv','notifications',state.notifications);}if(state.settings.notificationBanners&&!state.settings.doNotDisturb)toast(`${title}${message?': '+message:''}`);if(state.settings.notificationSound&&!state.settings.muteAll)playUISound('notification');};
-function toast(message){const area=$('#toastArea');if(!area)return;const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.innerHTML='<span class="toast-mark">✦</span><span class="toast-message"></span><button type="button" class="toast-dismiss" aria-label="Dismiss">×</button>';$('.toast-message',el).textContent=message;$('.toast-dismiss',el).onclick=()=>el.remove();area.append(el);setTimeout(()=>{el.classList.add('toast-leaving');setTimeout(()=>el.remove(),220);},Math.max(1800,Number(state.settings.bannerDuration||5)*1000));}
+function toast(message){const area=$('#toastArea');if(!area)return;const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.innerHTML='<span class="toast-mark">✦</span><span class="toast-message"></span><button type="button" class="toast-dismiss" aria-label="Dismiss">×</button>';$('.toast-message',el).textContent=message;$('.toast-dismiss',el).onclick=()=>{el.classList.add('toast-leaving');setTimeout(()=>el.remove(),260);};area.append(el);setTimeout(()=>{if(!el.isConnected)return;el.classList.add('toast-leaving');setTimeout(()=>el.remove(),260);},Math.max(1800,Number(state.settings.bannerDuration||5)*1000));}
 let soundContext=null;
 let startupSoundPending=false;
 const SOUND_PATTERNS={
@@ -302,8 +305,8 @@ function setPage(name){location.href=`./${name}.html`;}
 
 const MirOS={
  async boot(){
-  const started=performance.now();const duration=state.settings.startupAnimations===false?0:2400;const status=$('#bootStatus');
-  const phases=[[0,'Starting MirOS…'],[500,'Loading your workspace…'],[1000,'Preparing apps and settings…'],[1600,'Preparing the desktop…'],[2100,'Almost ready…']];
+  const started=performance.now();const duration=30000;const status=$('#bootStatus');
+  const phases=[[0,'Starting MirOS…'],[4000,'Loading your workspace…'],[8000,'Preparing apps and settings…'],[12000,'Checking local files…'],[16000,'Preparing system apps…'],[20000,'Loading desktop components…'],[24000,'Finalizing your workspace…'],[28000,'Almost ready…']];
   loadLocal();registerSW();
   for(const [at,label] of phases){const wait=Math.max(0,at-(performance.now()-started));if(wait)await new Promise(resolve=>setTimeout(resolve,wait));if(status)status.textContent=label;}
   const remaining=Math.max(0,duration-(performance.now()-started));if(remaining)await new Promise(resolve=>setTimeout(resolve,remaining));
@@ -715,11 +718,27 @@ function startClock(){
  };
  update();setInterval(update,15000);
 }
+function syncThemeWallpaper(mode){
+ const previous=appliedThemeMode;
+ if(previous&&previous!==mode){
+  try{localStorage.setItem(`miros.wallpaper.${previous.toLowerCase()}.v241`,JSON.stringify({wallpaper:state.settings.wallpaper||(previous==='Light'?'lwallpaper.png':'wallpaper.png'),custom:state.settings.wallpaperCustom||''}));}catch(e){}
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(`miros.wallpaper.${mode.toLowerCase()}.v241`)||'null');}catch(e){}
+  state.settings.wallpaper=saved?.wallpaper||(mode==='Light'?'lwallpaper.png':'wallpaper.png');
+  state.settings.wallpaperCustom=saved?.custom||'';
+  if(state.settings.wallpaper!=='Custom'){state.customWallpaperData='';DB.del('kv','wallpaperData');try{localStorage.removeItem('miros.wallpaper.data');}catch(e){}}
+  persistSettings();
+ }else if(!previous){
+  if(mode==='Light'&&(!state.settings.wallpaper||state.settings.wallpaper==='wallpaper.png'||state.settings.wallpaper==='Aurora'))state.settings.wallpaper='lwallpaper.png';
+  if(mode==='Dark'&&String(state.settings.wallpaper||'').startsWith('lwallpaper'))state.settings.wallpaper='wallpaper.png';
+ }
+ appliedThemeMode=mode;
+}
 function applySettings(){
  const s=state.settings;
  const lightMode=s.theme==='Light'||(s.theme==='Auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);
- document.documentElement.dataset.theme=lightMode?'Light':'Dark';
- document.documentElement.dataset.version='2.4.0';
+ const themeMode=lightMode?'Light':'Dark';syncThemeWallpaper(themeMode);
+ document.documentElement.dataset.theme=themeMode;
+ document.documentElement.dataset.version='2.4.1';
  if(lightMode){document.documentElement.style.colorScheme='light';document.documentElement.style.setProperty('--surface','rgba(245,247,253,.93)');document.documentElement.style.setProperty('--text','#23283a');}
  else{document.documentElement.style.colorScheme='dark';document.documentElement.style.setProperty('--surface','rgba(25,30,45,.82)');document.documentElement.style.setProperty('--text','#f4f6fc');}
  document.documentElement.style.setProperty('--accent',s.accent||'#9d8cff');
@@ -1277,13 +1296,42 @@ function renderGallery(root){const images=state.files.filter(f=>f.type.startsWit
 function renderMediaLibrary(root){const media=state.files.filter(f=>f.type.startsWith('image/')||f.type.startsWith('audio/')||f.type.startsWith('video/'));root.innerHTML=`${heading('Media Library','Browse imported photos, audio and video files.',`<button class=\"os-btn\" id=\"mediaImport\">＋ Import media</button>`)}<input type=\"file\" id=\"mediaImportFiles\" accept=\"image/*,audio/*,video/*\" multiple hidden><div>${media.map(f=>`<div class=\"list-row\"><span style=\"font-size:23px\">${fileIcon(f.type,f.name)}</span><div class=\"list-main\"><strong>${esc(f.name)}</strong><small>${formatBytes(f.size)}</small></div><button class=\"os-btn\" data-media-open=\"${f.id}\">Open</button><button class=\"os-btn\" data-media-down=\"${f.id}\">Download</button></div>`).join('')||emptyState('🎞️','No media yet','Import images, audio or videos into MirOS Drive.')}</div>`;$('#mediaImport',root).onclick=()=>$('#mediaImportFiles',root).click();$('#mediaImportFiles',root).onchange=async e=>{for(const f of e.target.files)await saveVirtualFile(f);renderMediaLibrary(root);};root.querySelectorAll('[data-media-open]').forEach(b=>b.onclick=()=>openTextFile(b.dataset.mediaOpen));root.querySelectorAll('[data-media-down]').forEach(b=>b.onclick=()=>{const f=state.files.find(x=>x.id===b.dataset.mediaDown);if(f?.blob)downloadBlob(f.blob,f.name);});}
 function renderGameCenter(root){root.innerHTML=`${heading('Game Center','A small built-in tic-tac-toe game.')}<div style="max-width:330px;margin:auto;text-align:center"><div id="gameStatus" style="font:700 16px Manrope;margin:12px">Your turn — X</div><div id="tttBoard" class="calc-grid" style="grid-template-columns:repeat(3,1fr)">${Array.from({length:9},(_,i)=>`<button data-ttt="${i}" style="height:85px;font:700 29px Manrope">　</button>`).join('')}</div><button class="os-btn primary" id="gameReset" style="margin-top:12px">New game</button></div>`;let board=Array(9).fill(''),turn='X',over=false;const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];const status=()=>{const win=wins.find(line=>line.every(i=>board[i]&&board[i]===board[line[0]]));if(win){over=true;$('#gameStatus',root).textContent=`${board[win[0]]} wins!`;return;}if(board.every(Boolean)){over=true;$('#gameStatus',root).textContent='It is a draw!';return;}$('#gameStatus',root).textContent=`Your turn — ${turn}`;};const ai=()=>{const empty=board.map((v,i)=>v?null:i).filter(v=>v!==null);if(!empty.length)return;const move=empty[Math.floor(Math.random()*empty.length)];board[move]='O';draw();status();};const draw=()=>{$$('[data-ttt]',root).forEach(b=>b.textContent=board[+b.dataset.ttt]||'　');};root.querySelectorAll('[data-ttt]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ttt;if(over||board[i])return;board[i]='X';draw();status();if(!over){turn='O';setTimeout(ai,250);}});$('#gameReset',root).onclick=()=>{board=Array(9).fill('');turn='X';over=false;draw();status();};}
 function renderWallpaperStudio(root){
+ let pending={wallpaper:state.settings.wallpaper||(document.documentElement.dataset.theme==='Light'?'lwallpaper.png':'wallpaper.png'),customData:state.customWallpaperData||'',customUrl:state.settings.wallpaperCustom||''};
+ const isLight=()=>document.documentElement.dataset.theme==='Light';
+ const allAssets=()=>isLight()?['lwallpaper.png','lwallpaper2.png']:['wallpaper.png','wallpaper2.png'];
+ const titleFor=name=>({'lwallpaper.png':'Light wallpaper 1','lwallpaper2.png':'Light wallpaper 2','wallpaper.png':'Dark wallpaper 1','wallpaper2.png':'Dark wallpaper 2'}[name]||name);
+ const safeCssUrl=value=>String(value).replace(/["'()\\\s]/g,c=>encodeURIComponent(c));
+ const previewStyle=()=>{
+  if(pending.customData)return `background-image:url("${pending.customData}")`;
+  if(pending.customUrl)return `background-image:url("${safeCssUrl(pending.customUrl)}")`;
+  if(WALLPAPER_ASSETS[pending.wallpaper])return `background-image:url("${WALLPAPER_ASSETS[pending.wallpaper]}");background-color:#dce4f5`;
+  return `background:${WALLPAPER_BACKGROUNDS[pending.wallpaper]||WALLPAPER_BACKGROUNDS.Light}`;
+ };
+ const selected=name=>pending.wallpaper===name&&!pending.customData&&!pending.customUrl?' selected':'';
  const draw=()=>{
-  root.innerHTML=`${heading('Wallpaper Studio','Choose either supplied MirOS wallpaper, one of the built-in styles, or an image from your device.')}<div class="wallpaper-grid supplied-wallpaper-grid">${Object.entries(WALLPAPER_ASSETS).map(([name,src],i)=>`<button type="button" class="wallpaper-choice ${state.settings.wallpaper===name&&!state.customWallpaperData?'selected':''}" data-wall="${name}"><span class="wallpaper-preview wallpaper-image-preview"><img src="${src}" alt="${i?'Wallpaper 2':'Wallpaper 1'} preview" onerror="this.parentElement.classList.add('image-missing')"></span><span class="wallpaper-choice-meta"><strong>${i?'Wallpaper 2':'Wallpaper 1'}</strong><small>${state.settings.wallpaper===name&&!state.customWallpaperData?'Selected':'Use wallpaper'}</small></span><span class="wallpaper-emoji">${i?'🖼️':'🌌'}</span></button>`).join('')}</div><h3 class="wallpaper-section-title">Built-in styles</h3><div class="wallpaper-grid">${WALLPAPER_PRESETS.map(([name,icon])=>`<button type="button" class="wallpaper-choice ${state.settings.wallpaper===name&&!state.customWallpaperData?'selected':''}" data-wall="${name}"><span class="wallpaper-preview" style="background:${WALLPAPER_BACKGROUNDS[name]}"></span><span class="wallpaper-choice-meta"><strong>${name}</strong><small>${state.settings.wallpaper===name&&!state.customWallpaperData?'Selected':'Use wallpaper'}</small></span><span class="wallpaper-emoji">${icon}</span></button>`).join('')}</div><section class="wallpaper-tools"><div><strong>Use your own image</strong><p class="muted small">Choose a JPG, PNG, WebP or other browser-supported image. MirOS optimizes it and saves it locally.</p></div><label class="os-btn primary wallpaper-upload">＋ Choose image<input id="wallpaperFile" type="file" accept="image/*" hidden></label><button type="button" class="os-btn" id="wallpaperReset">Reset wallpaper</button></section><label class="form-field" style="margin-top:12px">Or use an image URL<input class="os-input" id="customWall" placeholder="https://example.com/image.jpg" value="${esc(state.settings.wallpaperCustom||'')}"></label><div class="field-row"><button type="button" class="os-btn primary" id="applyCustomWall">Apply URL</button><span id="wallpaperStatus" class="muted small">${state.customWallpaperData?'A custom image is active.':'Images stay in this browser.'}</span></div>`;
-  root.querySelectorAll('[data-wall]').forEach(b=>b.onclick=()=>{state.settings.wallpaper=b.dataset.wall;state.settings.wallpaperCustom='';state.customWallpaperData='';DB.del('kv','wallpaperData');try{localStorage.removeItem('miros.wallpaper.data');}catch(e){}persistSettings();renderDesktop();draw();playUISound('success');});
-  $('#wallpaperFile',root).onchange=async e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Choose an image file.');return;}const status=$('#wallpaperStatus',root);status.textContent='Optimizing wallpaper…';try{const data=await compressWallpaper(file);state.customWallpaperData=data;state.settings.wallpaper='Custom';state.settings.wallpaperCustom='';persistSettings();const stored=await DB.put('kv','wallpaperData',data);if(!stored){try{localStorage.setItem('miros.wallpaper.data',data);}catch(err){throw new Error('Browser storage is full. Try a smaller image.');}}else{try{localStorage.removeItem('miros.wallpaper.data');}catch(err){}}renderDesktop();draw();toast('Wallpaper applied and saved on this device.');playUISound('success');}catch(err){status.textContent=err.message||'Could not use this image.';toast(status.textContent);}};
-  $('#applyCustomWall',root).onclick=()=>{const url=$('#customWall',root).value.trim();try{if(!url||!/^https?:/i.test(url))throw new Error('Enter a valid HTTPS or HTTP image URL.');new URL(url);state.customWallpaperData='';DB.del('kv','wallpaperData');try{localStorage.removeItem('miros.wallpaper.data');}catch(e){}state.settings.wallpaper='Custom';state.settings.wallpaperCustom=url;persistSettings();renderDesktop();statusText('Wallpaper URL applied.');playUISound('success');}catch(e){toast(e.message);}};
-  $('#wallpaperReset',root).onclick=()=>{state.customWallpaperData='';state.settings.wallpaper='wallpaper.png';state.settings.wallpaperCustom='';DB.del('kv','wallpaperData');try{localStorage.removeItem('miros.wallpaper.data');}catch(e){}persistSettings();renderDesktop();draw();toast('Wallpaper reset.');};
-  function statusText(text){const el=$('#wallpaperStatus',root);if(el)el.textContent=text;}
+  const light=isLight(),assetNames=allAssets();
+  root.innerHTML=`${heading('Wallpaper Studio','Preview your wallpaper on a desktop before applying it. Your current desktop stays unchanged until you choose Apply.')}
+   <section class="wallpaper-preview-stage">
+    <div class="wallpaper-live-preview" id="wallpaperLivePreview" style="${previewStyle()}">
+     <div class="wallpaper-preview-top"><span>MirOS</span><span>▰　◉　◷</span></div>
+     <div class="wallpaper-preview-icons"><span>📁</span><span>🌐</span><span>⚙️</span></div>
+     <div class="wallpaper-preview-taskbar"><span>▦</span><span>🔎　Search</span><span>◉　19:42</span></div>
+    </div>
+    <div class="wallpaper-preview-caption"><div><strong>Desktop preview</strong><small>${pending.customData||pending.customUrl?'Custom image':titleFor(pending.wallpaper)}</small></div><span class="wallpaper-theme-chip">${light?'Light theme':'Dark theme'}</span></div>
+   </section>
+   <div class="wallpaper-gallery-heading"><div><h3>${light?'Light wallpapers':'Dark wallpapers'}</h3><p class="muted small">${light?'These wallpapers are used with the Light theme.':'These wallpapers are used with the Dark theme.'}</p></div></div>
+   <div class="wallpaper-grid supplied-wallpaper-grid">${assetNames.map((name,i)=>`<button type="button" class="wallpaper-choice wallpaper-asset-choice${selected(name)}" data-wall="${name}"><span class="wallpaper-preview wallpaper-image-preview" style="background-image:url('${name}');background-color:${light?'#e7edf9':'#111827'}"><img src="${name}" alt="${titleFor(name)} preview" onerror="this.parentElement.classList.add('image-missing')"></span><span class="wallpaper-choice-meta"><strong>${titleFor(name)}</strong><small>${pending.wallpaper===name&&!pending.customData?'Selected':'Preview'}</small></span><span class="wallpaper-emoji">${i?'▧':'✦'}</span></button>`).join('')}</div>
+   <h3 class="wallpaper-section-title">Built-in styles</h3><div class="wallpaper-grid">${WALLPAPER_PRESETS.map(([name,icon])=>`<button type="button" class="wallpaper-choice${selected(name)}" data-wall="${name}"><span class="wallpaper-preview" style="background:${WALLPAPER_BACKGROUNDS[name]}"></span><span class="wallpaper-choice-meta"><strong>${name}</strong><small>${pending.wallpaper===name&&!pending.customData?'Selected':'Preview'}</small></span><span class="wallpaper-emoji">${icon}</span></button>`).join('')}</div>
+   <section class="wallpaper-tools"><div><strong>Use your own image</strong><p class="muted small">Choose an image to preview it here. It will only be saved when you press Apply.</p></div><label class="os-btn primary wallpaper-upload">＋ Choose image<input id="wallpaperFile" type="file" accept="image/*" hidden></label><button type="button" class="os-btn" id="wallpaperReset">Reset preview</button></section>
+   <label class="form-field" style="margin-top:12px">Or preview an image URL<input class="os-input" id="customWall" placeholder="https://example.com/image.jpg" value="${esc(pending.customUrl)}"></label>
+   <div class="field-row"><button type="button" class="os-btn" id="previewCustomWall">Preview URL</button><span id="wallpaperStatus" class="muted small">Changes are staged until Apply.</span></div>
+   <div class="wallpaper-apply-bar"><span class="muted small">Current desktop wallpaper is not changed yet.</span><div><button type="button" class="os-btn" id="cancelWallpaper">Cancel</button><button type="button" class="os-btn primary" id="applyWallpaper">Apply wallpaper</button></div></div>`;
+  root.querySelectorAll('[data-wall]').forEach(b=>b.onclick=()=>{pending={wallpaper:b.dataset.wall,customData:'',customUrl:''};draw();playUISound('preview');});
+  $('#wallpaperFile',root).onchange=async e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Choose an image file.');return;}const status=$('#wallpaperStatus',root);if(status)status.textContent='Preparing preview…';try{pending={wallpaper:'Custom',customData:await compressWallpaper(file),customUrl:''};draw();const next=$('#wallpaperStatus',root);if(next)next.textContent='Custom image preview ready. Press Apply to save it.';}catch(err){const next=$('#wallpaperStatus',root);if(next)next.textContent=err.message||'Could not preview this image.';toast(err.message||'Could not preview this image.');}};
+  $('#previewCustomWall',root).onclick=()=>{const url=$('#customWall',root).value.trim();try{if(!url||!/^https?:/i.test(url))throw new Error('Enter a valid HTTP or HTTPS image URL.');new URL(url);pending={wallpaper:'Custom',customData:'',customUrl:url};draw();const status=$('#wallpaperStatus',root);if(status)status.textContent='URL preview ready. Press Apply to save it.';}catch(e){toast(e.message);}};
+  $('#wallpaperReset',root).onclick=()=>{pending={wallpaper:light?'lwallpaper.png':'wallpaper.png',customData:'',customUrl:''};draw();};
+  $('#cancelWallpaper',root).onclick=()=>{pending={wallpaper:state.settings.wallpaper||'wallpaper.png',customData:state.customWallpaperData||'',customUrl:state.settings.wallpaperCustom||''};draw();toast('Wallpaper preview cancelled.');};
+  $('#applyWallpaper',root).onclick=async()=>{state.settings.wallpaper=pending.wallpaper;state.settings.wallpaperCustom=pending.customUrl;state.customWallpaperData=pending.customData;persistSettings();if(pending.customData){const stored=await DB.put('kv','wallpaperData',pending.customData);if(!stored){try{localStorage.setItem('miros.wallpaper.data',pending.customData);}catch(e){toast('Could not save the image. Browser storage may be full.');return;}}else{try{localStorage.removeItem('miros.wallpaper.data');}catch(e){}}}else{await DB.del('kv','wallpaperData');try{localStorage.removeItem('miros.wallpaper.data');}catch(e){}}renderDesktop();toast('Wallpaper applied.');playUISound('success');draw();};
  };
  draw();
 }
