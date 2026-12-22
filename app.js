@@ -302,7 +302,7 @@ function setPage(name){location.href=`./${name}.html`;}
 
 const MirOS={
  async boot(){
-  const started=performance.now();const duration=2400;const status=$('#bootStatus');
+  const started=performance.now();const duration=state.settings.startupAnimations===false?0:2400;const status=$('#bootStatus');
   const phases=[[0,'Starting MirOS…'],[500,'Loading your workspace…'],[1000,'Preparing apps and settings…'],[1600,'Preparing the desktop…'],[2100,'Almost ready…']];
   loadLocal();registerSW();
   for(const [at,label] of phases){const wait=Math.max(0,at-(performance.now()-started));if(wait)await new Promise(resolve=>setTimeout(resolve,wait));if(status)status.textContent=label;}
@@ -738,6 +738,7 @@ function applySettings(){
  if(s.wallpaperSlideshow){const sequence=['wallpaper.png','wallpaper2.png','Aurora','Ocean','Sunset','Forest','Midnight'];wallpaperTimer=setInterval(()=>{const index=sequence.indexOf(state.settings.wallpaper);state.settings.wallpaper=sequence[(index+1+sequence.length)%sequence.length];persistSettings();renderDesktop();},30000);}
  const deskIcons=$('#desktopIcons');
  if(deskIcons){deskIcons.style.gap=s.desktopSpacing==='Compact'?'2px':s.desktopSpacing==='Wide'?'18px':'8px';deskIcons.style.gridTemplateColumns=s.desktopIconSize==='Large'?'repeat(1,100px)':s.desktopIconSize==='Small'?'repeat(1,68px)':'repeat(1,82px)';}
+ const toastArea=$('#toastArea');if(toastArea){const pos=s.notificationPosition||'Top right';toastArea.style.top=pos.startsWith('Top')?'18px':'';toastArea.style.bottom=pos.startsWith('Bottom')?'calc(var(--taskbar-h) + 35px)':'';toastArea.style.left=pos.endsWith('left')?'18px':'';toastArea.style.right=pos.endsWith('right')?'18px':'';}
  if($('#taskbar')){
   $('#taskbar').dataset.position=s.taskbarPosition||'bottom';
   $('#taskbar').dataset.autohide=String(!!s.taskbarAutohide);
