@@ -1,64 +1,44 @@
-# MirOS Browser Edition
+# MirOS PC 2.4.0 — LockScreen Evolution
 
-MirOS is a browser-based personal workspace built with vanilla HTML, CSS and JavaScript. It provides a desktop-style interface, local apps, MirStore, a virtual file area, personalization and offline shell caching. It does not replace Windows or run native desktop applications.
+MirOS is a browser-based desktop workspace built with vanilla HTML, CSS and JavaScript. Version 2.4.0 focuses on a redesigned startup and sign-in experience, local profile pictures, custom keyboard shortcuts, animated notifications, a light-first interface and a clearly labelled phone preview.
 
-## Project files
+## 2.4.0 highlights
 
-The project contains exactly nine source/documentation files:
+- Light theme is the default; Dark and Auto remain available.
+- Animated startup screen with a shorter, non-blocking boot sequence.
+- Interface-wide motion and configurable animation speed, with reduced-motion support.
+- Redesigned lock and sign-in experience.
+- Simulated fingerprint animation only: no biometric hardware, WebAuthn, PIN, password or pattern.
+- Custom local profile pictures, resized before saving in this browser.
+- Local-only profiles and local backup/import; no Google account or Google Drive authentication/synchronization.
+- Keyboard shortcut settings with built-in shortcuts and user-defined combinations.
+- Notification Center cards, animated banners, dismissal and history.
+- Phone-sized screens show a dismissible “Phone Preview” label explaining that MirOS Mobile will launch soon.
+- Responsive phone layout and an optional touch-following virtual cursor.
+- Existing MirOS applications, desktop, taskbar, virtual desktops, file manager, settings, local storage and offline shell are retained.
 
-1. `index.html` — startup and boot screen.
-2. `setup.html` — first-time setup wizard.
-3. `home.html` — desktop, taskbar, Start Menu, panels and lock screen.
-4. `style.css` — interface styling, animations and responsive layouts.
-5. `app.js` — app catalogue, window manager, settings, storage and interactions.
-6. `manifest.json` — PWA metadata.
-7. `sw.js` — service worker and offline shell cache.
-8. `help.html` — end-user Help Center.
-9. `readme.md` — this documentation.
+## Keyboard shortcuts
 
+Built-in combinations include Win+E (File Manager), Win+D (Show desktop), Win+L (MirOS lock), Win+S (Search), Win+I (Settings), Win+N (Notification Center), Win+A (Control Center), Ctrl+Alt+M (MirOS Store), Ctrl+K (Notes), Ctrl+F (Search) and Alt+Tab (switch MirOS windows).
 
+Users can add and remove custom combinations in Settings → Keyboard Shortcuts. Windows and browser-reserved key combinations may take priority and may not be delivered to a web app.
 
-## Features
+## Fingerprint interaction
 
-- 20-second boot sequence with a repeating left-to-right moving segment (no percentage counter).
-- Expanded setup wizard with wallpaper image choices, profile, region, display, accessibility, sound, network, local backup, app selection, mobile layout and motion preferences.
-- Two-stage lock screen with clock/wallpaper followed by the selected unlock interface.
-- Desktop shortcuts, grid placement, taskbar pins, Start Menu and app windows.
-- MirStore with large categorized app cards, search and Installed / Websites / MirOS apps filters.
-- Add Web App lets you register a custom HTTP or HTTPS website with a name, icon, category and description; your list is saved in browser storage and included in backups.
-- Expanded website collection including GitHub, Google Drive, Google Docs, Google Sheets, Canva, Photopea, Scratch, Khan Academy, GeoGebra, Desmos, Wikipedia and CodePen.
-- Wallpaper Studio with `wallpaper.png`, `wallpaper2.png`, built-in backgrounds and custom image support.
-- Local profile and browser-managed virtual files.
-- Sound effects, settings, notifications and offline shell caching.
-- Responsive layout for desktop, tablets and phones, with touch-friendly navigation and dedicated scrolling for long setup pages and MirStore.
-- Help Center at `help.html`.
+The fingerprint graphic is a simulated visual unlock gesture only. Pressing it plays an animation and opens the local MirOS browser session. It is not biometric authentication and does not verify identity or protect Windows itself. No PIN fallback is included.
 
-## Storage and privacy
+## Phone preview
 
-MirOS stores settings and app state in browser storage and virtual files in IndexedDB where available. Clearing site data, using a private browsing session, or changing browser profiles may remove local MirOS data. Export backups before clearing browser storage.
+On phone-sized screens, MirOS PC shows a “Phone Preview” label and the message “MirOS Mobile will launch soon.” This is a responsive preview of MirOS PC, not the separate MirOS Mobile product. The optional virtual cursor follows touch input as a visual pointer; normal touch interaction remains available.
 
-External website apps run under their own sites and privacy policies. MirOS does not control their cookies, accounts, or server-side data. The project does not require Google sign-in. Do not add private API keys, OAuth secrets, tokens, passwords or developer credentials to public source files.
+## Privacy and storage
 
-## Offline behavior
-
-The service worker caches the MirOS shell and attempts to cache the optional wallpaper and icon assets when present. Missing user-supplied images do not prevent installation. Local app functionality may continue offline; external websites and live online services still require internet. Offline support depends on what each app and external website provides.
+MirOS stores settings, local profile details, profile pictures, virtual files and app data in browser storage. Export local backups before clearing browser data or changing browser profiles. External website apps use their own privacy policies. Google sign-in and Google Drive synchronization are not part of MirOS.
 
 ## Browser limitations
 
-- MirOS runs inside a browser and cannot power off Windows or force Edge to close its window.
-- Shutdown ends the MirOS session and presents a powered-off state; the browser may keep the tab open.
-- Browser security policies may block external websites from being embedded. Use the open-in-browser fallback.
-- Browser permissions govern local file access, camera, microphone, location and notifications.
-- A fingerprint-style tap-to-unlock option is a convenience gesture, not proof of biometric identity.
-- Service workers require a secure context such as HTTPS or localhost.
+MirOS runs inside a browser and does not replace Windows, control hardware settings unavailable to the browser, or provide native device authentication. Browser permissions govern local files, camera, microphone, location and notifications. Some system-reserved shortcuts may be intercepted by Windows or the browser. Service workers require HTTPS or localhost.
 
-## Troubleshooting
+## Offline behavior
 
-- If the interface looks outdated after deployment, refresh and reopen the site so the new service worker can activate.
-- If wallpapers are missing, confirm that both PNG files are uploaded beside the HTML files with exact names.
-- If offline support does not activate, confirm the site uses HTTPS and that `sw.js` is reachable.
-- If local storage is full or disabled, remove unneeded MirOS data only after exporting anything important.
-
-## Help
-
-Open `help.html` from the taskbar, Start Menu, Settings, MirStore or directly from the site.
+The service worker caches the MirOS shell. Local app functionality may continue offline; external websites and live online services still require internet. Offline support depends on each app and what has been cached.
