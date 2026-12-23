@@ -1,7 +1,7 @@
 {
   "name": "MirOS",
   "short_name": "MirOS",
-  "description": "MirOS PC 2.4.2 — Complete Experience Redesign, local apps and a personal desktop.",
+  "description": "MirOS PC 2.4.3 Ultra — Complete Experience Redesign, local apps and a personal desktop.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
