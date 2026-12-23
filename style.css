@@ -993,3 +993,5 @@ body:not(.reduce-motion) .desktop-shortcut,body:not(.reduce-motion) .task-pin,bo
  .lock-nowbar-detail{padding-top:7px}
  .lock-clock-stage .lock-clock-footer{bottom:12px}
 }
+
+.lock-nowbar-action{width:100%;border:0;background:transparent;font:inherit;text-align:right}
