@@ -56,6 +56,12 @@
       <button type="button" class="lock-clock-stage" id="lockClockStage" aria-label="Continue to sign in">
         <span class="lock-screen-brand"><img src="icon.png" alt=""><span>MirOS</span><i>PERSONAL DESKTOP</i></span>
         <span class="lock-clock-copy"><span class="lock-weekday" id="lockWeekday">MONDAY</span><span class="lock-time" id="lockTime">12:00</span><span class="lock-date" id="lockDate">Monday, December 22</span><span class="lock-greeting" id="lockGreeting">Good evening</span></span>
+        <span class="lock-nowbar" id="lockNowBar">
+          <span class="lock-nowbar-top"><span class="lock-nowbar-mark">M</span><span class="lock-nowbar-label">NOW BAR <small>MirOS activity</small></span><strong id="lockNowStatus">Ready</strong></span>
+          <span class="lock-nowbar-detail" id="lockNowDetail">No pending alerts. Your MirOS workspace is ready.</span>
+          <span class="lock-nowbar-expanded" id="lockNowExpanded" aria-hidden="true">Open Notification Center after signing in to review your activity and alerts.</span>
+          <span class="lock-nowbar-action" id="lockNowExpand" role="button" tabindex="0" aria-expanded="false">Show details <b>⌄</b></span>
+        </span>
         <span class="lock-clock-footer"><span>◈ &nbsp; Your workspace is locked</span><span class="lock-continue-hint">Click or press any key to continue <b>↓</b></span></span>
       </button>
       <section class="lock-signin-stage" id="lockSignInStage" hidden aria-label="Sign in to MirOS">
