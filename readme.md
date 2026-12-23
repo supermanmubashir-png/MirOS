@@ -1,4 +1,4 @@
-# MirOS PC 2.4.3 Ultra — Complete Experience Redesign
+# MirOS PC 2.4.4 Ultra
 
 MirOS is a browser-based desktop workspace built with vanilla HTML, CSS and JavaScript. Version 2.4.3 Ultra delivers a redesigned lock screen, visual wallpaper previews, consistent Light/Dark themes, system-wide motion, compact notification banners and a rebuilt Quick Access control center.
 
@@ -66,3 +66,16 @@ The service worker caches the MirOS shell and attempts to cache the optional wal
 - The missing Notes renderer is restored with local note creation, editing, autosave and deletion.
 - MirCodeStudio branding is replaced by MirStudio while retaining the legacy internal app ID so existing pins and app data remain compatible.
 - The lock-screen clock is smaller and centered.
+
+
+## 2.4.4 Ultra — First-Time Setup & Lock Screen
+
+- First-Time Setup has a complete high-contrast dark redesign with brighter text, clearer labels, readable controls, improved spacing, responsive layouts and animated stage transitions.
+- The guided setup contains 45 stages, including a dedicated fixed MS-1879PC hardware profile review before the final setup summary.
+- Hardware specifications are fixed, read-only system information. There is no Custom Specs editor and no hardware specification editing in MirOS Settings.
+- The fixed profile is MirStudio MS-1879PC: MS-1600 Pro CPU (16 cores / 32 threads, 4.30 GHz base, up to 5.70 GHz boost); 128 GB DDR5 6400 MHz; MS-Ultra 2900 GPU with 32 GB GDDR7; two 8 TB and one 4 TB Gen 5.0 NVMe M.2 SSDs; 4K UHD OLED 240 Hz display; MirOS 2.4.4 Ultra 64-bit; Ethernet, Wi-Fi and Bluetooth.
+- Audio input/output, keyboard, mouse and touchscreen details are checked only where supported by browser/device APIs. Browser privacy controls may prevent exact device model detection.
+- Lock-screen clock is smaller and horizontally centered near the top-middle of the display.
+- A Samsung-inspired compact Now Bar appears below the clock. It shows actual MirOS notification count/status, expands to show detail and does not invent media or background activities that MirOS cannot observe.
+- Fingerprint sign-in uses a dedicated animated SVG fingerprint symbol. It is simulated visual interaction only and never accesses real biometric hardware.
+- Existing startup screen markup and presentation are unchanged.
