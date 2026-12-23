@@ -25,7 +25,7 @@ MirOS is a browser-based desktop workspace built with vanilla HTML, CSS and Java
 - Notifications use rounded rectangular cards with smooth entrance, dismissal and exit animations.
 - Interface motion covers windows, panels, menus, controls, desktop shortcuts, wallpaper previews, notifications and lock-screen transitions.
 - Reduced-motion and animation accessibility preferences remain respected by the desktop interface.
-- The redesigned two-stage lock screen remains available with **Win + L**. Its fingerprint control is a simulated visual unlock only, not real biometric authentication; no PIN fallback is included.
+- The redesigned lock screen remains available with **Win + L**. It supports None, simulated Fingerprint, PIN, Password, Pattern and Swipe. The fingerprint animation is not biometric authentication. Local credentials protect only the MirOS browser session.
 - Local custom profile pictures, keyboard shortcuts, phone preview, existing apps, desktop, taskbar, virtual desktops, file manager, settings, local storage and offline shell are retained.
 
 ## Keyboard shortcuts
@@ -40,7 +40,7 @@ Wallpaper selection is staged in Wallpaper Studio. Select a tile or preview a cu
 
 ## Fingerprint interaction
 
-The fingerprint graphic is a simulated visual unlock gesture only. Pressing it plays an animation and opens the local MirOS browser session. It is not biometric authentication and does not verify identity or protect Windows itself. No PIN fallback is included.
+Fingerprint is one of six MirOS sign-in options and is a simulated visual unlock only. PIN, password and pattern credentials are locally hashed. These methods do not verify identity with Windows or secure the underlying Windows account.
 
 ## Privacy and storage
 
