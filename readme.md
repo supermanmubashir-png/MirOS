@@ -1,8 +1,8 @@
-# MirOS PC 2.4.2 — Complete Experience Redesign
+# MirOS PC 2.4.3 Ultra — Complete Experience Redesign
 
-MirOS is a browser-based desktop workspace built with vanilla HTML, CSS and JavaScript. Version 2.4.2 delivers a redesigned lock screen, visual wallpaper previews, consistent Light/Dark themes, system-wide motion, compact notification banners and a rebuilt Quick Access control center.
+MirOS is a browser-based desktop workspace built with vanilla HTML, CSS and JavaScript. Version 2.4.3 Ultra delivers a redesigned lock screen, visual wallpaper previews, consistent Light/Dark themes, system-wide motion, compact notification banners and a rebuilt Quick Access control center.
 
-## 2.4.2 highlights
+## 2.4.3 Ultra highlights
 
 - The lock screen now has a new editorial clock layout, dynamic greeting, wallpaper treatment, and a separate glass sign-in composition. Fingerprint remains a simulated visual unlock only.
 - Wallpaper Studio retains its desktop preview mockup, staged selection and Apply/Cancel flow so the desktop can be previewed before applying.
@@ -13,7 +13,7 @@ MirOS is a browser-based desktop workspace built with vanilla HTML, CSS and Java
 - Interface motion respects the system animation and reduced-motion preferences.
 - The 30-second dark startup sequence remains in place.
 
-## 2.4.2 retained features
+## 2.4.3 Ultra retained features
 
 - Light is the default desktop theme; Dark is fully supported with dedicated surface, text, form and placeholder contrast.
 - The boot screen always uses a dark appearance, independent of the selected desktop theme.
@@ -53,3 +53,16 @@ MirOS runs inside a browser and does not replace Windows, control hardware setti
 ## Offline behavior
 
 The service worker caches the MirOS shell and attempts to cache the optional wallpaper assets. Local app functionality may continue offline; external websites and live online services still require internet. Offline support depends on each app and what has been cached.
+
+
+## 2.4.3 Ultra additions
+
+- The existing 30-second startup screen and its presentation are unchanged.
+- First-Time Setup now contains 44 guided stages, including expanded date, Start menu, notification, sound, privacy, permission, offline and MirStudio preferences.
+- The MS-1879PC hardware profile is fixed and read-only. There is no Custom Specs editor or hardware specification editor in Settings.
+- Device Info presents the built-in MirStudio device profile and separately checks browser-exposed audio and peripheral capabilities. Browser privacy restrictions may hide physical device names.
+- Sign-in supports None, simulated Fingerprint, PIN, Password, Pattern and Swipe. PIN/password/pattern credentials are locally hashed. These options protect only the MirOS browser session, not Windows.
+- Wallpaper preview is available from Settings → Personalization with preview-before-apply behavior.
+- The missing Notes renderer is restored with local note creation, editing, autosave and deletion.
+- MirCodeStudio branding is replaced by MirStudio while retaining the legacy internal app ID so existing pins and app data remain compatible.
+- The lock-screen clock is smaller and centered.
