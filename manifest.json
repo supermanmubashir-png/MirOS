@@ -1,7 +1,7 @@
 {
   "name": "MirOS",
   "short_name": "MirOS",
-  "description": "MirOS PC 2.4.3 Ultra — Complete Experience Redesign, local apps and a personal desktop.",
+  "description": "MirOS PC 2.4.4 Ultra — redesigned first-time setup, fixed MS-1879PC device profile and a premium Samsung-inspired lock screen.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
