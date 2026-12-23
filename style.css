@@ -854,3 +854,142 @@ body:not(.reduce-motion) .desktop-shortcut,body:not(.reduce-motion) .task-pin,bo
 .lock-swipe-button{min-width:220px;min-height:48px;border-radius:999px}.lock-credential-form{display:grid;gap:12px;width:min(280px,100%);margin:auto}
 @media(max-width:760px){.setup-shell{display:flex;flex-direction:column}.setup-side{display:flex;flex-direction:row;align-items:center;gap:14px;padding:12px 16px;border-right:0;border-bottom:1px solid #ffffff16}.setup-side-copy,.setup-side-foot{display:none}.setup-brand{font-size:15px}.setup-brand img{width:30px;height:30px}.setup-progress{flex:1;gap:6px}.setup-progress>div:last-child{font-size:9px}.setup-main{flex:1;padding:14px 16px calc(12px + env(safe-area-inset-bottom))}.setup-content{padding:20px 2px 28px;gap:13px}.setup-content .setup-grid{grid-template-columns:1fr}.setup-actions{padding:12px 2px 4px;gap:8px}.setup-actions .btn{min-height:46px}.lock-clock-stage{padding:22px}.lock-screen-brand{top:22px;left:22px}.lock-clock-stage .lock-time{font-size:clamp(52px,15vw,78px)}.lock-clock-footer{left:22px;right:22px;bottom:22px}}
 @media(prefers-reduced-motion:reduce){.setup-content.step-enter>*{animation:none!important}.setup-content .choice-card{transition:none!important}}
+
+
+/* MirOS PC 2.4.4 — complete first-run and lock-screen refresh. */
+.setup-body{background:#070b14;color:#f4f7ff;color-scheme:dark}
+.setup-shell-v244{height:100dvh;min-height:0;grid-template-columns:minmax(260px,30%) minmax(0,1fr);background:#0a1020;color:#f4f7ff}
+.setup-shell-v244 .setup-side{padding:clamp(26px,4vw,54px);background:radial-gradient(ellipse at 18% 18%,#344c79 0,transparent 42%),radial-gradient(ellipse at 90% 85%,#164d57 0,transparent 40%),linear-gradient(150deg,#111c32,#0a1020 72%);border-right:1px solid #ffffff12}
+.setup-shell-v244 .setup-side:after{width:520px;height:520px;right:-320px;bottom:-220px;border-color:#9ab8ff26;box-shadow:0 0 0 42px #9ab8ff0d,0 0 0 92px #9ab8ff08}
+.setup-shell-v244 .setup-brand{font-size:24px;letter-spacing:-.04em}
+.setup-shell-v244 .setup-brand img{width:40px;height:40px;filter:drop-shadow(0 8px 22px #8aa8ff55)}
+.setup-shell-v244 .setup-side-copy{max-width:430px}
+.setup-shell-v244 .eyebrow{color:#a9c9ff;font-size:11px;letter-spacing:.2em}
+.setup-shell-v244 .setup-side-copy h1{font-size:clamp(40px,4.4vw,66px);line-height:1.02;letter-spacing:-.055em;color:#fff}
+.setup-shell-v244 .setup-side-copy p{font-size:15px;line-height:1.75;color:#d5dfef;max-width:350px}
+.setup-shell-v244 .progress-line{height:6px;background:#ffffff20}
+.setup-shell-v244 .progress-line span{background:linear-gradient(90deg,#9a8cff,#65e0cf);box-shadow:0 0 18px #8c9aff66}
+.setup-shell-v244 .setup-progress>div:last-child{font-size:12px;color:#e0e8f7}
+.setup-shell-v244 .setup-side-foot{color:#a8b7d0;font-size:11px}
+.setup-shell-v244 .setup-main{padding:clamp(20px,3.5vw,48px) clamp(20px,5vw,76px) 28px;background:radial-gradient(ellipse at 85% 0,#1d2a48 0,transparent 42%),linear-gradient(145deg,#0d1424,#090e19 80%);color:#f5f7ff}
+.setup-shell-v244 .setup-top{height:38px;color:#b9c8df;font-size:11px;letter-spacing:.18em}
+.setup-shell-v244 .quiet-btn{color:#c7d3e6;border:1px solid #ffffff20;border-radius:999px;padding:9px 15px;background:#ffffff08}
+.setup-shell-v244 .quiet-btn:hover{background:#ffffff16;color:#fff}
+.setup-shell-v244 .setup-content{max-width:900px;padding:30px 0;justify-content:center;scrollbar-color:#53698d transparent}
+.setup-shell-v244 .setup-content h2{color:#f8faff;font-size:clamp(30px,4vw,48px);letter-spacing:-.055em;line-height:1.08;margin-bottom:14px}
+.setup-shell-v244 .setup-content .lead{color:#c4d0e3;font-size:15px;line-height:1.75;max-width:680px;margin-bottom:30px}
+.setup-shell-v244 .form-field{color:#e0e8f5;font-size:13px;font-weight:700;gap:9px}
+.setup-shell-v244 .form-field input,.setup-shell-v244 .form-field select,.setup-shell-v244 .form-field textarea,.setup-shell-v244 .field-input{background:#121d31;border:1px solid #40516e;color:#f8fbff;border-radius:13px;min-height:46px;box-shadow:inset 0 1px #ffffff08}
+.setup-shell-v244 .form-field input::placeholder,.setup-shell-v244 .form-field textarea::placeholder{color:#9baac0;opacity:1}
+.setup-shell-v244 .form-field select option{background:#121d31;color:#fff}
+.setup-shell-v244 .form-field input:focus,.setup-shell-v244 .form-field select:focus,.setup-shell-v244 .form-field textarea:focus{border-color:#9d9aff;box-shadow:0 0 0 3px #9d9aff30}
+.setup-shell-v244 .choice-card{background:linear-gradient(145deg,#17243a,#111b2d);border:1px solid #354761;color:#f5f8ff;border-radius:18px;min-height:86px;padding:18px;box-shadow:0 8px 24px #0002}
+.setup-shell-v244 .choice-card:hover,.setup-shell-v244 .choice-card.selected{background:linear-gradient(145deg,#29365a,#182b3b);border-color:#9b9aff;box-shadow:0 0 0 1px #9b9aff35,0 12px 30px #0003}
+.setup-shell-v244 .choice-icon{background:#293754;color:#fff;border:1px solid #ffffff13}
+.setup-shell-v244 .choice-card strong{color:#fff;font-size:14px}
+.setup-shell-v244 .choice-card small{color:#c0cce0;font-size:12px;line-height:1.5}
+.setup-shell-v244 .setup-check{color:#edf3ff;font-size:14px;padding:14px 0}
+.setup-shell-v244 .setup-check input{width:18px;height:18px;accent-color:#a69aff}
+.setup-shell-v244 .setup-note{background:linear-gradient(135deg,#182b45,#142237);border:1px solid #405879;border-radius:16px;padding:17px;color:#dce8f8;font-size:13px;line-height:1.7}
+.setup-shell-v244 .setup-feature-strip{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.setup-shell-v244 .setup-feature-strip span{padding:10px 13px;border-radius:999px;background:#ffffff0b;border:1px solid #ffffff18;color:#d9e5f7;font-size:11px}
+.setup-shell-v244 .setup-actions{max-width:900px;padding-top:18px;border-top:1px solid #ffffff16}
+.setup-shell-v244 .setup-hint{color:#aab9d0;font-size:12px}
+.setup-shell-v244 .btn{border-radius:13px;min-height:46px;padding:13px 22px}
+.setup-shell-v244 .btn.primary{background:linear-gradient(110deg,#8177ed,#5b9de4);color:#fff;box-shadow:0 10px 28px #5369d844}
+.setup-shell-v244 .btn.primary:hover{background:linear-gradient(110deg,#958bff,#70b1f4)}
+.setup-shell-v244 .btn.secondary{background:#1b2940;color:#e5edfa;border:1px solid #43536d}
+.setup-shell-v244 .btn:disabled{opacity:.5}
+.setup-shell-v244 .setup-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.setup-shell-v244 .setup-summary>div,.setup-shell-v244 .setup-spec-grid>section{padding:15px 16px;border:1px solid #354963;border-radius:15px;background:#132138;min-width:0}
+.setup-shell-v244 .setup-summary strong,.setup-shell-v244 .setup-spec-grid strong{display:block;color:#a9c9ff;font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px}
+.setup-shell-v244 .setup-summary span,.setup-shell-v244 .setup-spec-grid span{display:block;color:#f1f5fc;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.setup-shell-v244 .setup-spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.setup-shell-v244 .setup-spec-grid>section{background:linear-gradient(145deg,#162741,#111c30);border-color:#3b526f}
+.setup-shell-v244 .setup-spec-grid>section span{color:#e4ecf8}
+.setup-shell-v244 .setup-finish-icon{color:#a9c9ff;text-shadow:0 0 35px #8b8cff80}
+.setup-shell-v244 .shortcut-preview>div{background:#14233a;border:1px solid #3a4f6d;color:#eaf1fc}
+.setup-shell-v244 .shortcut-preview span{color:#d1dced}
+.setup-shell-v244 a{color:#a9c9ff}
+.setup-shell-v244 .setup-wallpaper-choice{overflow:hidden}
+.setup-shell-v244 .setup-wallpaper-caption small{color:#d3deef}
+.setup-shell-v244 .profile-picture-preview{border:1px solid #40516e;background:#14233a}
+.setup-shell-v244 .setup-content.step-enter{animation:setupStageIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes setupStageIn{from{opacity:0;transform:translateY(14px) scale(.992)}to{opacity:1;transform:none}}
+.lock-screen{display:block;background:#080d18}
+.lock-screen-wallpaper{filter:brightness(.48) saturate(1.12);transform:scale(1.045)}
+.lock-screen:after{background:linear-gradient(180deg,#05091555 0%,#080d1722 35%,#070b18a8 100%)}
+.lock-clock-stage{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:clamp(100px,12vh,145px) 22px 30px;overflow:auto}
+.lock-clock-stage:focus-visible{outline:2px solid #b5c4ff;outline-offset:-8px}
+.lock-screen-brand{position:absolute;top:28px;left:clamp(22px,4vw,54px);display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.lock-screen-brand img{width:29px;height:29px;object-fit:contain}
+.lock-screen-brand i{font-style:normal;font-size:9px;letter-spacing:.16em;color:#d0d9e9;margin-left:7px}
+.lock-clock-copy{display:flex;flex-direction:column;align-items:center;margin:0 auto;gap:0}
+.lock-weekday{font-size:11px;letter-spacing:.24em;font-weight:800;color:#d3e1f8;margin-bottom:9px}
+.lock-time{font-size:clamp(58px,8.2vw,94px);font-weight:650;line-height:.98;letter-spacing:-.075em;color:#fff}
+.lock-date{margin-top:10px;font-size:clamp(13px,1.5vw,17px);font-weight:600;color:#e8eef8}
+.lock-greeting{margin-top:8px;font-size:13px;color:#c2d0e4}
+.lock-nowbar{display:block;width:min(440px,calc(100vw - 42px));margin:clamp(28px,5vh,48px) auto 0;padding:15px 17px 12px;text-align:left;border:1px solid #ffffff30;border-radius:23px;background:linear-gradient(135deg,#18243acb,#111a2dcc);box-shadow:0 18px 55px #0005;backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);cursor:default;transition:background .25s,border-color .25s,transform .25s}
+.lock-nowbar-top{display:flex;align-items:center;gap:11px;min-width:0}
+.lock-nowbar-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#8d86ff,#63d9c8);color:#101629;font-weight:900;font-size:15px;flex:none}
+.lock-nowbar-label{display:flex;flex-direction:column;gap:2px;flex:1;color:#f6f8ff;font-size:12px;font-weight:800;letter-spacing:.04em}
+.lock-nowbar-label small{font-size:10px;color:#b9c8de;font-weight:500;letter-spacing:0}
+.lock-nowbar-top>strong{font-size:11px;color:#a9e9db;font-weight:700}
+.lock-nowbar-detail{display:block;padding:11px 0 5px 45px;color:#d4dfef;font-size:12px;line-height:1.5}
+.lock-nowbar-expanded{display:none;margin:8px 0 0 45px;padding:11px 12px;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff14;color:#dbe6f5;font-size:11px;line-height:1.55}
+.lock-nowbar.expanded .lock-nowbar-expanded{display:block;animation:lockReveal .22s ease both}
+.lock-nowbar-action{display:flex;align-items:center;justify-content:flex-end;gap:7px;color:#b9c8ff;font-size:10px;font-weight:700;padding:5px 0 0 45px;cursor:pointer}
+.lock-nowbar-action:hover{color:#fff}
+.lock-clock-stage .lock-clock-footer{position:absolute;left:20px;right:20px;bottom:26px;display:flex;justify-content:space-between;gap:14px;color:#d2dced;font-size:11px}
+.lock-continue-hint{color:#d2dced}
+.lock-signin-stage{background:rgba(5,10,20,.45);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.lock-signin-brand{display:flex;align-items:center;gap:9px;position:absolute;top:26px;left:clamp(22px,4vw,54px);font-weight:800}
+.lock-signin-brand img{width:28px;height:28px}
+.lock-signin-brand small{margin-left:7px;color:#c4d1e5;letter-spacing:.15em;font-size:9px}
+.lock-fingerprint-button{width:104px;height:104px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff70;background:radial-gradient(circle at 35% 25%,#ffffff30,#ffffff0b 70%);color:#eaf4ff;box-shadow:0 0 0 9px #ffffff0b,0 14px 50px #0005;backdrop-filter:blur(18px);transition:transform .25s,box-shadow .25s,border-color .25s}
+.lock-fingerprint-button:hover{transform:translateY(-2px);border-color:#b9d9ff;box-shadow:0 0 0 12px #ffffff12,0 0 36px #86baff35}
+.fingerprint-svg{width:62px;height:62px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.lock-fingerprint-button.fingerprint-accepted{border-color:#8cf0d7;box-shadow:0 0 0 13px #8cf0d71b,0 0 48px #66e8cf75;animation:fingerprintConfirm .65s ease both}
+.lock-fingerprint-button.fingerprint-accepted .fingerprint-svg{stroke:#a5ffe7}
+@keyframes fingerprintConfirm{50%{transform:scale(1.07)}}
+.lock-method-caption{color:#dbe7f7;font-size:12px;text-align:center;line-height:1.5}
+@media(max-width:900px){
+ .setup-shell-v244{grid-template-columns:250px minmax(0,1fr)}
+ .setup-shell-v244 .setup-side{padding:26px 23px}
+ .setup-shell-v244 .setup-main{padding:22px 25px}
+}
+@media(max-width:680px){
+ .setup-shell-v244{display:flex;flex-direction:column;overflow:auto;height:100dvh}
+ .setup-shell-v244 .setup-side{padding:16px 20px 14px;min-height:auto;flex:none;border-right:0;border-bottom:1px solid #ffffff17}
+ .setup-shell-v244 .setup-brand{font-size:18px}
+ .setup-shell-v244 .setup-brand img{width:30px;height:30px}
+ .setup-shell-v244 .setup-side-copy{margin:12px 0 10px}
+ .setup-shell-v244 .setup-side-copy h1{font-size:29px;margin:7px 0}
+ .setup-shell-v244 .setup-side-copy p{font-size:11px;line-height:1.45;margin:0}
+ .setup-shell-v244 .setup-progress{margin-top:12px}
+ .setup-shell-v244 .setup-side-foot{display:none}
+ .setup-shell-v244 .setup-main{padding:14px 19px 18px;flex:1;min-height:0}
+ .setup-shell-v244 .setup-top{height:28px}
+ .setup-shell-v244 .setup-content{padding:16px 0;justify-content:flex-start}
+ .setup-shell-v244 .setup-content h2{font-size:29px}
+ .setup-shell-v244 .setup-content .lead{font-size:13px;margin-bottom:20px}
+ .setup-shell-v244 .setup-grid,.setup-shell-v244 .setup-summary,.setup-shell-v244 .setup-spec-grid{grid-template-columns:1fr}
+ .setup-shell-v244 .choice-card{min-height:68px;padding:13px}
+ .setup-shell-v244 .setup-actions{gap:8px;flex-wrap:wrap}
+ .setup-shell-v244 .setup-hint{flex-basis:100%;order:3}
+ .setup-shell-v244 .setup-actions .btn{flex:1}
+ .lock-clock-stage{padding-top:clamp(92px,13vh,120px)}
+ .lock-screen-brand{top:19px;left:18px}
+ .lock-screen-brand i{display:none}
+ .lock-nowbar{margin-top:25px;padding:13px 14px 11px}
+ .lock-clock-stage .lock-clock-footer{bottom:17px;left:14px;right:14px;font-size:9px}
+ .lock-continue-hint{max-width:48%;text-align:right}
+ .lock-signin-brand{top:18px;left:18px}
+}
+@media(max-height:650px){
+ .lock-clock-stage{padding-top:75px}
+ .lock-time{font-size:clamp(48px,8vh,68px)}
+ .lock-nowbar{margin-top:16px;padding:10px 13px}
+ .lock-nowbar-detail{padding-top:7px}
+ .lock-clock-stage .lock-clock-footer{bottom:12px}
+}
