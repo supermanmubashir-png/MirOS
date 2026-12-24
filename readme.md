@@ -1,4 +1,4 @@
-# MirOS PC 2.4.4 Ultra
+# MirOS PC 2.4.5 Ultra
 
 MirOS is a browser-based desktop workspace built with vanilla HTML, CSS and JavaScript. Version 2.4.3 Ultra delivers a redesigned lock screen, visual wallpaper previews, consistent Light/Dark themes, system-wide motion, compact notification banners and a rebuilt Quick Access control center.
 
@@ -79,3 +79,12 @@ The service worker caches the MirOS shell and attempts to cache the optional wal
 - A Samsung-inspired compact Now Bar appears below the clock. It shows actual MirOS notification count/status, expands to show detail and does not invent media or background activities that MirOS cannot observe.
 - Fingerprint sign-in uses a dedicated animated SVG fingerprint symbol. It is simulated visual interaction only and never accesses real biometric hardware.
 - Existing startup screen markup and presentation are unchanged.
+
+
+## 2.4.5 Ultra — Boot Modes & Futuristic Identity
+
+- Startup & Animations now includes three saved boot modes: **Fresh Boot** (30 seconds, default), **Fast Boot** (15 seconds) and **Quick Boot** (5 seconds). The selected mode persists in local settings and changes the actual startup duration.
+- The lock screen and sign-in experience have been redesigned with a Samsung × sci-fi visual direction: holographic lighting, animated orbital details, glass surfaces, a centered clock, the existing Samsung-style Now Bar and responsive layouts.
+- Sign-in retains all six local methods: None, simulated Fingerprint, PIN, Password, Pattern and Swipe. The settings dialog again exposes all six choices.
+- Fingerprint has a dedicated animated touch sensor with contact, simulated verification and success states. It remains a visual simulation only; no biometric hardware, browser biometric API, Windows authentication or PIN fallback is used.
+- Existing profile pictures, local credentials, lock-screen behavior, desktop features, apps, settings, fixed MS-1879PC profile and offline shell are retained.
