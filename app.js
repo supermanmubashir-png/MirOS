@@ -31,7 +31,7 @@ const MIROS_FIXED_HARDWARE = Object.freeze({
  baseSpeed:'4.30 GHz',boostSpeed:'5.70 GHz',ram:'128 GB DDR5',ramSpeed:'6400 MHz',
  gpu:'MS -Ultra 2900 GPU',vram:'32 GB GDDR7',
  storage:['MS -Gen 5.0 NVMe M.2 SSD 8TB','MS -Gen 5.0 NVMe M.2 SSD 8TB','MS -Gen 5.0 NVMe M.2 SSD 4TB'],
- display:'3840 × 2160 (4K UHD) OLED',refreshRate:'240 Hz',os:'MirOS 2.4.3 Ultra',architecture:'64-bit',
+ display:'3840 × 2160 (4K UHD) OLED',refreshRate:'240 Hz',os:'MirOS 2.4.5 Ultra',architecture:'64-bit',
  network:['Ethernet','Wi-Fi','Bluetooth']
 });
 const WALLPAPER_PRESETS = [
@@ -155,7 +155,7 @@ const EXTRA_APP_IDS = new Set(['pomodoro','habit-tracker','journal','goal-tracke
 const SETTING_GROUPS = [
  {id:'personalization',name:'Personalization',icon:'🎨',desc:'Make the desktop feel like yours.',items:[
   ['theme','Color mode','select','Light',['Light','Dark','Auto']],['accent','Accent color','select','#9d8cff',['#9d8cff','#68b7ff','#53d6b4','#f2a85c','#ef7fa9','#e7d76d']],['wallpaper','Wallpaper','select','wallpaper.png',[...WALLPAPER_PRESETS.map(([name])=>name),'wallpaper.png','wallpaper2.png','Custom']],['wallpaperPreview','Wallpaper preview','action','wallpaperpreview'],['wallpaperCustom','Custom wallpaper URL','text','',''],['wallpaperSlideshow','Wallpaper slideshow','check',false],['desktopIconSize','Desktop icon size','select','Normal',['Small','Normal','Large']],['desktopSpacing','Desktop icon spacing','select','Comfortable',['Compact','Comfortable','Wide']],['taskbarTransparency','Taskbar transparency','range',68,[0,100]],['animations','Interface animations','check',true],['fontFamily','Interface font','select','DM Sans',['DM Sans','Manrope','Arial','System']] ]},
- {id:'experience',name:'Startup & Animations',icon:'✨',desc:'Configure startup and motion throughout MirOS.',items:[['startupAnimations','Animated startup screen','check',true],['animationSpeed','Animation speed','select','Normal',['Slow','Normal','Fast']]]},
+ {id:'experience',name:'Startup & Animations',icon:'✨',desc:'Configure startup duration and motion throughout MirOS.',items:[['bootMode','Boot mode','select','Fresh Boot',['Fresh Boot','Fast Boot','Quick Boot']],['startupAnimations','Animated startup screen','check',true],['animationSpeed','Animation speed','select','Normal',['Slow','Normal','Fast']]]},
  {id:'keyboard',name:'Keyboard Shortcuts',icon:'⌨️',desc:'View built-in shortcuts and create custom combinations.',items:[['customShortcuts','Custom shortcuts','action','shortcuts']]},
  {id:'desktop',name:'Desktop & Taskbar',icon:'🖥️',desc:'Arrange the workspace and taskbar.',items:[
   ['showDesktopIcons','Show desktop shortcuts','check',true],['autoArrange','Automatically arrange shortcuts','check',true],['taskbarPosition','Taskbar position','select','bottom',['bottom','top','left','right']],['taskbarAutohide','Automatically hide taskbar','check',false],['taskbarSize','Taskbar size','select','Normal',['Compact','Normal','Large']],['taskbarAlignment','Taskbar alignment','select','Center',['Center','Left']],['startLayout','Start menu layout','select','Pinned apps',['Pinned apps','All apps']],['showSearch','Show taskbar search','check',true],['showClock','Show clock','check',true],['compactTray','Compact system tray','check',false] ]},
@@ -313,8 +313,11 @@ function setPage(name){location.href=`./${name}.html`;}
 
 const MirOS={
  async boot(){
-  const started=performance.now();const duration=30000;const status=$('#bootStatus');
-  const phases=[[0,'Starting MirOS…'],[4000,'Loading your workspace…'],[8000,'Preparing apps and settings…'],[12000,'Checking local files…'],[16000,'Preparing system apps…'],[20000,'Loading desktop components…'],[24000,'Finalizing your workspace…'],[28000,'Almost ready…']];
+  const started=performance.now();const bootMode=state.settings.bootMode||'Fresh Boot';
+  const duration=({ 'Fresh Boot':30000,'Fast Boot':15000,'Quick Boot':5000 })[bootMode]||30000;
+  const status=$('#bootStatus');
+  const labels=['Starting MirOS…','Loading your workspace…','Preparing apps and settings…','Checking local files…','Preparing system apps…','Loading desktop components…','Finalizing your workspace…','Almost ready…'];
+  const phases=labels.map((label,index)=>[Math.round(duration*index/8),label]);
   loadLocal();registerSW();
   for(const [at,label] of phases){const wait=Math.max(0,at-(performance.now()-started));if(wait)await new Promise(resolve=>setTimeout(resolve,wait));if(status)status.textContent=label;}
   const remaining=Math.max(0,duration-(performance.now()-started));if(remaining)await new Promise(resolve=>setTimeout(resolve,remaining));
@@ -706,7 +709,19 @@ function renderPatternPad(container,onChange){let sequence=[];container.innerHTM
 function renderLockAuthentication(){
  const root=$('#lockAuthControls');if(!root)return;const method=state.lockAuth?.method||'fingerprint';
  if(method==='none'){root.innerHTML='<p class="muted small">No sign-in required.</p>';setTimeout(unlockLockScreen,120);return;}
- if(method==='fingerprint'){root.innerHTML='<button type="button" id="lockFingerprintButton" class="lock-fingerprint-button tap-unlock-fingerprint" aria-label="Simulated fingerprint unlock"><svg class="fingerprint-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 8c-13 0-23 9-23 22M32 15c-9 0-16 6-16 15 0 8-1 15-4 21M32 22c-5 0-9 4-9 9 0 10-1 17-4 23M32 29c-2 0-3 2-3 4 0 9-1 16-3 22M39 12c7 3 12 10 12 18 0 12-2 22-7 29M45 22c3 3 4 7 4 11 0 8-1 14-4 20M25 8c2-1 5-1 7-1 4 0 8 1 11 3"/></svg></button><p class="lock-method-caption">Tap the fingerprint symbol to unlock · simulated only</p>';$('#lockFingerprintButton',root).onclick=()=>{const b=$('#lockFingerprintButton',root);b.classList.add('fingerprint-accepted');setTimeout(unlockLockScreen,650);};return;}
+ if(method==='fingerprint'){
+  root.innerHTML='<div class="fingerprint-auth"><div class="fingerprint-auth-kicker"><span class="fingerprint-live-dot"></span> SECURE TOUCH <span class="fingerprint-sim-tag">SIMULATED</span></div><button type="button" id="lockFingerprintButton" class="lock-fingerprint-button tap-unlock-fingerprint" aria-label="Touch simulated fingerprint sensor to unlock"><span class="fingerprint-sensor-rings" aria-hidden="true"></span><svg class="fingerprint-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 7c-13 0-23 9-23 22M32 14c-9 0-16 6-16 15 0 8-1 15-4 21M32 21c-5 0-9 4-9 9 0 10-1 17-4 23M32 28c-2 0-3 2-3 4 0 9-1 16-3 22M39 11c7 3 12 10 12 18 0 12-2 22-7 29M45 21c3 3 4 7 4 11 0 8-1 14-4 20M25 7c2-1 5-1 7-1 4 0 8 1 11 3"/></svg><span class="fingerprint-scan-line" aria-hidden="true"></span></button><p class="lock-method-caption" id="lockFingerprintStatus" aria-live="polite">Touch the sensor to unlock your workspace.</p><div class="fingerprint-auth-foot"><span>LOCAL PROFILE</span><span>NO BIOMETRIC HARDWARE</span></div></div>';
+  $('#lockFingerprintButton',root).onclick=()=>{
+   const b=$('#lockFingerprintButton',root),status=$('#lockFingerprintStatus',root);
+   if(!b||b.disabled)return;
+   b.disabled=true;b.classList.add('fingerprint-scanning');
+   b.setAttribute('aria-label','Simulated fingerprint scan in progress');
+   if(status)status.textContent='Touch detected · verifying simulated pattern…';
+   setTimeout(()=>{if(status)status.textContent='Identity confirmed · opening MirOS…';b.classList.remove('fingerprint-scanning');b.classList.add('fingerprint-accepted');},850);
+   setTimeout(unlockLockScreen,1350);
+  };
+  return;
+ }
  if(method==='swipe'){root.innerHTML='<button type="button" id="lockSwipeButton" class="os-btn primary lock-swipe-button">Swipe or drag to unlock →</button><p id="lockAuthError" class="lock-setup-message"></p>';const b=$('#lockSwipeButton',root);let x=null;b.onpointerdown=e=>{x=e.clientX;b.setPointerCapture?.(e.pointerId);};b.onpointerup=e=>{if(x!==null&&Math.abs(e.clientX-x)>65)unlockLockScreen();else if(e.pointerType==='mouse')unlockLockScreen();x=null;};return;}
  const pattern=method==='pattern',label=method==='pin'?'PIN':method==='password'?'password':'pattern';
  root.innerHTML='<div class="lock-credential-form">'+(pattern?'<div id="lockPatternInput"></div>':'<input id="lockSecretInput" class="os-input" type="password" autocomplete="off" placeholder="Enter '+label+'">')+'<button type="button" class="os-btn primary" id="lockCredentialSubmit">Unlock</button><p id="lockAuthError" class="lock-setup-message"></p></div>';
@@ -727,12 +742,7 @@ function unlockLockScreen(){
  if(!state.locked)return;state.locked=false;state.lockFailures=0;sessionStorage.setItem('miros.unlocked','yes');const screen=$('#lockScreen');if(screen){screen.hidden=true;screen.setAttribute('aria-hidden','true');}playUISound('restore');toast('MirOS unlocked.');
 }
 function showLockScreen(){if(state.locked)return;state.locked=true;closePanels();updateLockScreen();setLockStage('clock');const screen=$('#lockScreen');if(screen){screen.hidden=false;screen.setAttribute('aria-hidden','false');$('#lockClockStage')?.focus();}const bar=$('#lockNowBar'),toggle=$('#lockNowExpand'),expanded=$('#lockNowExpanded');if(bar&&toggle){const setExpanded=open=>{bar.classList.toggle('expanded',open);toggle.setAttribute('aria-expanded',String(open));if(expanded)expanded.setAttribute('aria-hidden',String(!open));};setExpanded(false);bar.onclick=e=>{e.stopPropagation();if(e.target!==toggle)setExpanded(!bar.classList.contains('expanded'));};toggle.onclick=e=>{e.preventDefault();e.stopPropagation();setExpanded(!bar.classList.contains('expanded'));};toggle.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();setExpanded(!bar.classList.contains('expanded'));}};}}
-function configureSignInMethod(){
- const root=$('#modalRoot');if(!root)return;
- root.innerHTML=`<div class="modal-backdrop"><div class="modal-card lock-settings-modal"><h3>Fingerprint animation</h3><p class="muted small">Simulated visual unlock only. MirOS never scans a real fingerprint, invokes biometric APIs or asks for a PIN, password or pattern.</p><div class="fingerprint-config-preview"><span>◎</span><div><strong>Animated fingerprint unlock</strong><small>The fingerprint symbol plays the unlock animation.</small></div></div><div class="modal-actions"><button class="os-btn" id="lockSetupCancel">Close</button><button class="os-btn primary" id="lockSetupSave">Use fingerprint animation</button></div></div></div>`;
- $('#lockSetupCancel').onclick=()=>root.innerHTML='';
- $('#lockSetupSave').onclick=()=>{state.lockAuth={method:'fingerprint'};localStorage.setItem(LOCK_CONFIG_KEY,JSON.stringify(state.lockAuth));root.innerHTML='';if(state.locked)setLockStage('clock');toast('Fingerprint animation unlock enabled.');};
-}
+
 
 async function editProfilePicture(){
  const root=$('#modalRoot');if(!root)return;let data='';
@@ -1098,6 +1108,7 @@ function settingDescription(key){
   fileAccessHelp:'Open folder-access guidance and the browser folder picker when supported.',
   analytics:'No analytics endpoint is configured; this preference does not send analytics.',
   factoryReset:'Review the data that will be removed before confirming a MirOS-only reset.',
+  bootMode:'Choose Fresh Boot (30 seconds), Fast Boot (15 seconds) or Quick Boot (5 seconds).',
   fullscreenDefault:'New native MirOS app windows open maximized within the desktop workspace.',
   systemVersion:'Open the installed MirOS version and build information.',
   proxyNote:'A personal note only; browser and Windows proxy settings are not changed.',
