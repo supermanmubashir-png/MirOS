@@ -313,12 +313,12 @@ function setPage(name){location.href=`./${name}.html`;}
 
 const MirOS={
  async boot(){
-  const started=performance.now();const bootMode=state.settings.bootMode||'Fresh Boot';
+  const started=performance.now();loadLocal();registerSW();
+  const bootMode=state.settings.bootMode||'Fresh Boot';
   const duration=({ 'Fresh Boot':30000,'Fast Boot':15000,'Quick Boot':5000 })[bootMode]||30000;
   const status=$('#bootStatus');
   const labels=['Starting MirOS…','Loading your workspace…','Preparing apps and settings…','Checking local files…','Preparing system apps…','Loading desktop components…','Finalizing your workspace…','Almost ready…'];
   const phases=labels.map((label,index)=>[Math.round(duration*index/8),label]);
-  loadLocal();registerSW();
   for(const [at,label] of phases){const wait=Math.max(0,at-(performance.now()-started));if(wait)await new Promise(resolve=>setTimeout(resolve,wait));if(status)status.textContent=label;}
   const remaining=Math.max(0,duration-(performance.now()-started));if(remaining)await new Promise(resolve=>setTimeout(resolve,remaining));
   setPage(localStorage.getItem(SETUP_KEY)==='yes'?'home':'setup');
