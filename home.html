@@ -55,6 +55,7 @@
       <div class="lock-screen-wallpaper" id="lockScreenWallpaper"></div>
       <div role="button" tabindex="0" class="lock-clock-stage" id="lockClockStage" aria-label="Continue to sign in">
         <span class="lock-screen-brand"><img src="icon.png" alt=""><span>MirOS</span><i>PERSONAL DESKTOP</i></span>
+        <span class="lock-clock-halo" aria-hidden="true"></span>
         <span class="lock-clock-copy"><span class="lock-weekday" id="lockWeekday">MONDAY</span><span class="lock-time" id="lockTime">12:00</span><span class="lock-date" id="lockDate">Monday, December 22</span><span class="lock-greeting" id="lockGreeting">Good evening</span></span>
         <span class="lock-nowbar" id="lockNowBar">
           <span class="lock-nowbar-top"><span class="lock-nowbar-mark">M</span><span class="lock-nowbar-label">NOW BAR <small>MirOS activity</small></span><strong id="lockNowStatus">Ready</strong></span>
@@ -65,11 +66,21 @@
         <span class="lock-clock-footer"><span>◈ &nbsp; Your workspace is locked</span><span class="lock-continue-hint">Click or press any key to continue <b>↓</b></span></span>
       </div>
       <section class="lock-signin-stage" id="lockSignInStage" hidden aria-label="Sign in to MirOS">
-        <div class="lock-signin-brand"><img src="icon.png" alt=""><span>MirOS</span><small>WELCOME BACK</small></div>
+        <div class="lock-signin-brand"><img src="icon.png" alt=""><span>MirOS</span><small>SECURE ACCESS</small></div>
         <button type="button" class="lock-back-clock" id="lockBackToClock" aria-label="Back to lock screen">←</button>
-        <div class="lock-profile"><div class="lock-avatar" id="lockAvatar">🙂</div><strong id="lockProfileName">Guest</strong><small>Local profile</small></div>
-        <div id="lockAuthControls" class="lock-auth-controls"></div>
-        <p class="lock-security-note">MirOS supports local sign-in methods. Fingerprint is simulated and does not use biometric hardware or Windows authentication.</p>
+        <div class="lock-signin-hero" aria-hidden="true">
+          <div class="lock-hero-eyebrow"><span></span> MIROS IDENTITY SYSTEM</div>
+          <h1>Your workspace.<br><em>Beyond ordinary.</em></h1>
+          <p>A calmer, more secure way into your desktop. Your profile and preferences stay on this device.</p>
+          <div class="lock-hero-orbit"><i></i><b></b><span>M</span></div>
+          <small>LOCAL SESSION <span>•</span> PRIVATE BY DESIGN</small>
+        </div>
+        <div class="lock-auth-card">
+          <div class="lock-auth-card-head"><span>IDENTITY VERIFICATION</span><b>LOCAL PROFILE</b></div>
+          <div class="lock-profile"><div class="lock-avatar" id="lockAvatar">🙂</div><strong id="lockProfileName">Guest</strong><small>Local profile</small></div>
+          <div id="lockAuthControls" class="lock-auth-controls"></div>
+          <p class="lock-security-note">Fingerprint unlock is simulated. MirOS never accesses biometric hardware or Windows authentication.</p>
+        </div>
       </section>
     </section>
     <section id="updateScreen" class="update-screen" hidden aria-live="polite">
